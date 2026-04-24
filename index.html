@@ -1,0 +1,567 @@
+<!--
+=============================================================================
+  DHAMMA SUTTAMA — HOMEPAGE BODY (Divi Code Module)
+=============================================================================
+-->
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap">
+
+<style>
+  /* =========================================================
+     DHAMMA SUTTAMA HOMEPAGE — scoped under .dhamma-homepage
+     so it never leaks into Divi's header/footer styles.
+     ========================================================= */
+
+  .dhamma-homepage {
+    /* ---- Brand design tokens ---- */
+    --teal-dark:  #00494f;
+    --teal-mid:   #127c82;
+    --gold:       #9c6b14;
+    --text:       #4f4d47;
+    --light-teal: #d0e5e6;
+    --off-white:  #fffcf6;
+
+    /* ---- *** IMAGE URLS *** ----------------------------------
+       ---------------------------------------------------------- */
+     --hero-bg-url: url('https://wordpress-1007166-6050866.cloudwaysapps.com/wp-content/uploads/2026/03/Front-Image-website-1.png');
+ --img-bienvenue: url('https://wordpress-1007166-6050866.cloudwaysapps.com/wp-content/uploads/2026/03/Bodhi-leaves-pink.png');
+ --img-vipassana: url('https://wordpress-1007166-6050866.cloudwaysapps.com/wp-content/uploads/2026/02/IMG_20200930_201055.jpg');
+ --img-cours: url('https://wordpress-1007166-6050866.cloudwaysapps.com/wp-content/uploads/2026/04/01-New-Student-Female-Meditation-Hall-13-copie.jpg');
+
+    /* ---- Base typography / layout ---- */
+    font-family: 'Source Sans 3', sans-serif;
+    color: var(--text);
+    background: var(--off-white);
+    line-height: 1.7;
+    font-size: 17px;
+    overflow-x: hidden;
+  }
+
+  .dhamma-homepage *,
+  .dhamma-homepage *::before,
+  .dhamma-homepage *::after {
+    box-sizing: border-box;
+  }
+
+  .dhamma-homepage h1,
+  .dhamma-homepage h2,
+  .dhamma-homepage h3,
+  .dhamma-homepage h4 {
+    font-family: 'Libre Baskerville', serif;
+    margin: 0;
+  }
+
+  .dhamma-homepage p { margin: 0; }
+
+  /* ============= HERO WITH PARALLAX ============= */
+  .dhamma-homepage .hero-parallax {
+    position: relative;
+    width: 100%;
+    height: 75vh;
+    min-height: 450px;
+    max-height: 700px;
+    overflow: hidden;
+  }
+
+  .dhamma-homepage .hero-bg-layer {
+    position: absolute;
+    inset: -20% 0;
+    background-color: var(--teal-mid);
+    background-image: var(--hero-bg-url);
+    background-size: cover;
+    background-position: center;
+    will-change: transform;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Source Sans 3', monospace;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 14px;
+    text-align: center;
+    padding: 20px;
+  }
+
+  /* hero ::before intentionally removed — no diagonal lines on placeholder */
+
+  .dhamma-homepage .hero-bg-layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.35));
+    pointer-events: none;
+  }
+
+  .dhamma-homepage .hero-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+    padding: 40px;
+  }
+
+  .dhamma-homepage .hero-content h1 {
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 400;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8), 0 4px 30px rgba(0,0,0,0.6);
+    margin-bottom: 16px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: dhamma-fadeUp 1s 0.3s ease forwards;
+  }
+
+  .dhamma-homepage .hero-content p {
+    font-size: clamp(16px, 2vw, 20px);
+    text-shadow: 0 1px 6px rgba(0,0,0,0.9), 0 2px 16px rgba(0,0,0,0.6);
+    max-width: 650px;
+    margin: 0 auto 28px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: dhamma-fadeUp 1s 0.6s ease forwards;
+  }
+
+  .dhamma-homepage .hero-content .btn {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: dhamma-fadeUp 1s 0.9s ease forwards;
+  }
+
+  /* ============= BUTTONS ============= */
+  .dhamma-homepage .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 30px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid;
+    transition: all 0.3s;
+    cursor: pointer;
+    background: transparent;
+  }
+  .dhamma-homepage .btn-white { border-color: #fff; color: #fff; }
+  .dhamma-homepage .btn-white:hover { background: #fff; color: var(--teal-dark); }
+  /* Hero button — solid gold so it pops against the photo */
+  .dhamma-homepage .hero-content .btn-white { background: var(--gold); border-color: var(--gold); color: #fff; }
+  .dhamma-homepage .hero-content .btn-white:hover { background: #fff; border-color: #fff; color: var(--teal-dark); }
+  .dhamma-homepage .btn-dark { border-color: var(--teal-dark); color: var(--teal-dark); }
+  .dhamma-homepage .btn-dark:hover { background: var(--teal-dark); color: #fff; }
+  .dhamma-homepage .btn-gold { border-color: var(--gold); color: var(--gold); }
+  .dhamma-homepage .btn-gold:hover { background: var(--gold); color: #fff; }
+
+  /* ============= 3 CARDS (drop animation) ============= */
+  .dhamma-homepage .cards-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: -55px auto 0;
+    padding: 0 40px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .dhamma-homepage .card {
+    padding: 34px 28px;
+    border-radius: 4px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0;
+    transform: translateY(-80px);
+  }
+  .dhamma-homepage .card.animate-in { animation: dhamma-cardDrop 0.6s ease forwards; }
+  .dhamma-homepage .card:nth-child(2).animate-in { animation-delay: 0.15s; }
+  .dhamma-homepage .card:nth-child(3).animate-in { animation-delay: 0.30s; }
+
+  @keyframes dhamma-cardDrop {
+    0%   { opacity: 0; transform: translateY(-80px); }
+    60%  { opacity: 1; transform: translateY(8px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .dhamma-homepage .card:hover { transform: translateY(-4px); box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15); }
+  .dhamma-homepage .card.animate-in:hover { transform: translateY(-4px); }
+
+  .dhamma-homepage .card--light { background: #fff; border-top: 4px solid var(--gold); }
+  .dhamma-homepage .card--dark  { background: var(--teal-dark); border-top: 4px solid var(--teal-mid); color: #fff; }
+
+  /* Clickable card resets — <a> tags need these so they look like the div cards */
+  .dhamma-homepage .card-link {
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .dhamma-homepage .card-link.card--light h3 { color: var(--gold); }
+  .dhamma-homepage .card-link.card--dark  h3 { color: var(--light-teal); }
+  .dhamma-homepage .card-link.card--dark  p  { color: rgba(255,255,255,0.85); }
+
+  .dhamma-homepage .card h3 { font-size: 20px; font-weight: 400; margin-bottom: 10px; }
+  .dhamma-homepage .card--light h3 { color: var(--gold); }
+  .dhamma-homepage .card--dark  h3 { color: var(--light-teal); }
+  .dhamma-homepage .card p { font-size: 15px; line-height: 1.6; }
+
+  /* ============= FULL-BLEED SPLIT SECTIONS ============= */
+  .dhamma-homepage .split-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 480px;
+  }
+
+  .dhamma-homepage .split-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 64px;
+  }
+  .dhamma-homepage .split-text--light { background: var(--off-white); }
+  .dhamma-homepage .split-text--dark  { background: var(--teal-dark); color: #fff; }
+  .dhamma-homepage .split-text--dark p             { color: var(--light-teal); }
+  .dhamma-homepage .split-text--dark .section-label { color: var(--light-teal); }
+  .dhamma-homepage .split-text--dark h2            { color: #d0e5e6 !important; }
+
+  .dhamma-homepage .split-image {
+    position: relative;
+    min-height: 400px;
+    overflow: hidden;
+  }
+
+  .dhamma-homepage .split-image-inner {
+    position: absolute;
+    inset: 0;
+    background-color: var(--teal-mid);
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Source Sans 3', monospace;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    text-align: center;
+    padding: 20px;
+  }
+
+  .dhamma-homepage .split-image-inner::before {
+    content: none; /* no diagonal lines on placeholder */
+  }
+
+  /* Hide any placeholder text nodes inside split-image-inner */
+  .dhamma-homepage .split-image-inner { font-size: 0; color: transparent; }
+
+  /* Each split image's background-image is set individually so only
+     filled-in variables override the teal placeholder. */
+  .dhamma-homepage .split-image--bienvenue .split-image-inner { background-image: var(--img-bienvenue); }
+  .dhamma-homepage .split-image--vipassana .split-image-inner { background-image: var(--img-vipassana); }
+  .dhamma-homepage .split-image--cours     .split-image-inner { background-image: var(--img-cours); }
+
+  .dhamma-homepage .split-image:hover .split-image-inner { transform: scale(1.03); }
+
+  .dhamma-homepage .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--teal-mid);
+    margin-bottom: 10px;
+  }
+
+  .dhamma-homepage .split-text h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    color: var(--text);
+    margin-bottom: 24px;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  .dhamma-homepage .split-text p    { margin-bottom: 14px; line-height: 1.7; }
+  .dhamma-homepage .split-text .btn { margin-top: 12px; align-self: flex-start; }
+
+  /* ============= SCROLL REVEAL ANIMATIONS ============= */
+  .dhamma-homepage .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .dhamma-homepage .reveal.from-left  { transform: translateX(-60px); }
+  .dhamma-homepage .reveal.from-right { transform: translateX(60px); }
+  .dhamma-homepage .reveal.visible    { opacity: 1; transform: translate(0, 0); }
+
+  .dhamma-homepage .reveal-children > * {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .dhamma-homepage .reveal-children.visible > *             { opacity: 1; transform: translateY(0); }
+  .dhamma-homepage .reveal-children.visible > *:nth-child(1) { transition-delay: 0.00s; }
+  .dhamma-homepage .reveal-children.visible > *:nth-child(2) { transition-delay: 0.08s; }
+  .dhamma-homepage .reveal-children.visible > *:nth-child(3) { transition-delay: 0.16s; }
+  .dhamma-homepage .reveal-children.visible > *:nth-child(4) { transition-delay: 0.24s; }
+  .dhamma-homepage .reveal-children.visible > *:nth-child(5) { transition-delay: 0.32s; }
+  .dhamma-homepage .reveal-children.visible > *:nth-child(6) { transition-delay: 0.40s; }
+
+  /* ============= COMMENT S'INSCRIRE SECTION ============= */
+  .dhamma-homepage .inscrire-section {
+    background: var(--off-white);
+    padding: 80px 40px;
+  }
+
+  .dhamma-homepage .inscrire-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .dhamma-homepage .inscrire-inner .section-label { margin-bottom: 10px; }
+
+  .dhamma-homepage .inscrire-inner h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    color: var(--text);
+    font-weight: 400;
+    margin-bottom: 24px;
+  }
+
+  .dhamma-homepage .inscrire-inner > p {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  .dhamma-homepage .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+
+  .dhamma-homepage .step { text-align: center; padding: 0 12px; }
+
+  .dhamma-homepage .step-number {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--teal-dark);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 22px;
+    margin: 0 auto 16px;
+  }
+
+  .dhamma-homepage .step h4 {
+    font-size: 18px;
+    color: var(--gold);
+    font-weight: 400;
+    margin-bottom: 10px;
+  }
+
+  .dhamma-homepage .step p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  /* ============= RESPONSIVE ============= */
+  @media (max-width: 900px) {
+    .dhamma-homepage .cards-row { grid-template-columns: 1fr; padding: 0 20px; margin-top: -30px; }
+    .dhamma-homepage .split-section { grid-template-columns: 1fr; }
+    .dhamma-homepage .split-text { padding: 40px 24px; }
+    .dhamma-homepage .split-image { min-height: 280px; }
+    .dhamma-homepage .split-section--img-right .split-image { order: -1; }
+    .dhamma-homepage .steps-grid { grid-template-columns: 1fr; gap: 24px; }
+    .dhamma-homepage .hero-parallax { height: 60vh; min-height: 350px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dhamma-homepage *,
+    .dhamma-homepage *::before,
+    .dhamma-homepage *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  @keyframes dhamma-fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div class="dhamma-homepage">
+
+  <!-- ========== HERO WITH PARALLAX ========== -->
+  <section class="hero-parallax" id="dhammaHeroParallax">
+    <div class="hero-bg-layer" id="dhammaHeroBg"></div>
+    <div class="hero-content">
+      <div>
+        <h1>Bienvenue à Dhamma Suttama</h1>
+        <p>La vocation du Centre est d'offrir des cours de méditation Vipassana telle qu'enseignée par S.N. Goenka.</p>
+        <a href="/fr/s-n-goenka-fr/" class="btn btn-white">Lire la suite sur S.N. Goenka <span aria-hidden="true">›</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 3 CARDS (drop animation) ========== -->
+  <section class="cards-row" id="dhammaCardsRow">
+    <!-- Card 1 — update href to your Vimeo/YouTube URL or WordPress page slug -->
+    <a href="https://vimeo.com/899218784?fl=pl&fe=vl" class="card card--light card-link">
+      <h3>Dhamma Suttama</h3>
+      <p>Découvrez le Centre Vipassana du Québec. Cliquez ici pour une visite virtuelle.</p>
+    </a>
+    <a href="/quest-ce-que-vipassana" class="card card--dark card-link">
+      <h3>Qu'est-ce que Vipassana ?</h3>
+      <p>Découvrez cette technique de méditation ancienne et non-sectaire, telle qu'enseignée par S.N. Goenka dans la tradition de Sayagyi U Ba Khin.</p>
+    </a>
+    <a href="/fr/comment-sinscrire-a-un-cours/" class="card card--light card-link">
+      <h3>Comment s'inscrire</h3>
+      <p>Introduction à la technique, Code de conduite et horaire à consulter : voir ici les étapes à suivre pour s'inscrire.</p>
+    </a>
+  </section>
+
+  <!-- ========== BIENVENUE (text left, image right) ========== -->
+  <section class="split-section split-section--img-right" style="margin-top: 60px;">
+    <div class="split-text split-text--light reveal reveal-children">
+      <div class="section-label">Centre Dhamma Suttama</div>
+      <h2>Bienvenue à Dhamma Suttama</h2>
+      <p>Le centre Dhamma Suttama à Montebello, offre des cours de méditation Vipassana telle qu'enseignée par S.N. Goenka, dans la tradition de Sayagyi U Ba Khin.</p>
+      <p>Pour apprendre la méditation Vipassana, il est nécessaire de développer sa propre expérience au cours d'un stage résidentiel de 10 jours.</p>
+      <a href="/fr/about-the-centre-2/" class="btn btn-dark">Lire la suite : à propos du centre <span aria-hidden="true">›</span></a>
+    </div>
+    <div class="split-image split-image--bienvenue reveal from-right">
+      <div class="split-image-inner"></div>
+    </div>
+  </section>
+
+  <!-- ========== VIPASSANA (image left, text right on teal) ========== -->
+  <section class="split-section">
+    <div class="split-image split-image--vipassana reveal from-left">
+      <div class="split-image-inner"></div>
+    </div>
+    <div class="split-text split-text--dark reveal reveal-children">
+      <div class="section-label">À propos</div>
+      <h2>Qu'est-ce que Vipassana ?</h2>
+      <p>La méditation Vipassana est une technique simple, concrète et non sectaire pour accéder à une réelle tranquillité d'esprit et mener une vie heureuse et paisible.</p>
+      <p>Bien qu'issue des enseignements du Bouddha, elle peut être pratiquée par tous, sans distinction de race, de milieu ou de religion, et elle se révélera également bénéfique pour toutes et tous.</p>
+      <p>Vipassana, qui signifie voir les choses telles qu'elles sont réellement, est une des plus anciennes techniques de méditation de l'Inde. Elle a été redécouverte par le Bouddha Gautama, il y a plus de 2500 ans ; il l'a enseignée en tant que remède universel à des maux universels.</p>
+      <a href="/quest-ce-que-vipassana" class="btn btn-white">Lire la suite <span aria-hidden="true">›</span></a>
+    </div>
+  </section>
+
+  <!-- ========== LES COURS (text left, image right) ========== -->
+  <section class="split-section split-section--img-right">
+    <div class="split-text split-text--light reveal reveal-children">
+      <div class="section-label">À Propos </div>
+      <h2>Les Cours</h2>
+      <p>Tous les cours offerts au Centre de Méditation Vipassana, Dhamma Suttama sont dirigés par des enseignants assistants de feu S.N. Goenka à l'aide d'enregistrements audio et vidéo des instructions et discours de M. Goenka.</p>
+      <p>Sauf indication contraire, les cours sont donnés en français et en anglais. Tous les étudiant.es entendront les instructions quotidiennes de méditation dans les deux langues.</p>
+      <a href="/fr/ce-a-quoi-sattendre/" class="btn btn-dark">Lire la suite : à quoi s'attendre ? <span aria-hidden="true">›</span></a>
+    </div>
+    <div class="split-image split-image--cours reveal from-right">
+      <div class="split-image-inner"></div>
+    </div>
+  </section>
+
+  <!-- ========== COMMENT S'INSCRIRE ========== -->
+  <section class="inscrire-section">
+    <div class="inscrire-inner reveal">
+      <div class="section-label">Inscription</div>
+      <h2>Comment s'inscrire à un cours</h2>
+      <p>Pour participer à un cours de méditation Vipassana, veuillez suivre les étapes ci-dessous. Tous les cours sont offerts sur la base du don ; il n'y a aucun frais d'inscription.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <div class="step-number">1</div>
+        <h4>Lire les prérequis</h4>
+        <p>Consultez l'introduction à la technique, le Code de discipline et l'horaire d'un cours de 10 jours pour vous assurer que vous êtes prêt(e).</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-number">2</div>
+        <h4>Choisir un cours</h4>
+        <p>Consultez le calendrier des cours et choisissez les dates qui vous conviennent. Les cours sont offerts en français et en anglais.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-number">3</div>
+        <h4>Soumettre votre demande</h4>
+        <p>Remplissez le formulaire d'inscription en ligne. Vous recevrez une confirmation par courriel une fois votre demande traitée.</p>
+      </div>
+    </div>
+    <div class="reveal" style="text-align:center;">
+      <a href="/fr/comment-sinscrire-a-un-cours/" class="btn btn-gold">S'inscrire maintenant <span aria-hidden="true">›</span></a>
+    </div>
+  </section>
+
+</div><!-- /.dhamma-homepage -->
+
+<script>
+(function () {
+  // Idempotent init — guard against Divi re-injecting the module
+  if (window.__dhammaHomepageInit) return;
+  window.__dhammaHomepageInit = true;
+
+  var root      = document.querySelector('.dhamma-homepage');
+  if (!root) return;
+
+  var heroBg    = root.querySelector('#dhammaHeroBg');
+  var heroSec   = root.querySelector('#dhammaHeroParallax');
+  var cardsRow  = root.querySelector('#dhammaCardsRow');
+  var cards     = cardsRow ? cardsRow.querySelectorAll('.card') : [];
+  var reveals   = root.querySelectorAll('.reveal');
+
+  // Respect reduced-motion users
+  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- PARALLAX ----
+  function tickParallax() {
+    if (!heroBg || !heroSec) return;
+    var rect = heroSec.getBoundingClientRect();
+    if (rect.bottom > 0 && rect.top < window.innerHeight) {
+      var scrolled = -rect.top;
+      heroBg.style.transform = 'translateY(' + (scrolled * 0.35) + 'px)';
+    }
+    requestAnimationFrame(tickParallax);
+  }
+  if (!prefersReduced) requestAnimationFrame(tickParallax);
+
+  // ---- CARD DROP ----
+  var cardsAnimated = false;
+  function checkCards() {
+    if (cardsAnimated || !cardsRow) return;
+    var rect = cardsRow.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.85) {
+      cards.forEach(function (c) { c.classList.add('animate-in'); });
+      cardsAnimated = true;
+    }
+  }
+
+  // ---- SCROLL REVEAL ----
+  function checkReveals() {
+    reveals.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.85) {
+        el.classList.add('visible');
+      }
+    });
+  }
+
+  function onScroll() {
+    checkCards();
+    checkReveals();
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll,  { passive: true });
+  setTimeout(onScroll, 100);
+})();
+</script>
